@@ -16,12 +16,16 @@ int startTransitionTime;
 float transitionProgress;
 final static int NORMAL = 0;
 final static int RANDOM = 1;
-
+String[] save;
 
 void setup() {
   //fullScreen(); //if using fullScreen, comment the next line
   size(960, 540);
   fill(255);
+  save = loadStrings(dataPath("") + "/save.sav");
+  currentNotebookNo = int(save[0]);
+  currentSlideNo = int(save[1]);
+
   if (displayTimeline) {
     textSize(20);
     textAlign(CENTER);
@@ -44,6 +48,11 @@ void draw() {
     tint(255, transitionProgress);
     image(nextSlide, 0, 0, width, height);
     if (millis() - startTransitionTime > transitionTime) {
+
+      save[0] = str(currentNotebookNo);
+      save[1] = str(currentSlideNo);
+      saveStrings(dataPath("") + "/save.sav", save);
+
       currentSlide = nextSlide;
       transitionProgress = 0;
       transition = false;
