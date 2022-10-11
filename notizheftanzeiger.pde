@@ -7,8 +7,6 @@ float timerTime = 5000; //in milliseconds how long slide is shown
 float transitionTime = 3000; //how long it takes to fade the next slide in. must not be greater than "timerTime"
 boolean displayText = true; //if the "date" should be written on screen
 boolean displayTimeline = true; //if the timeline should be drawn on screen
-boolean fullscreen = true;
-
 //
 
 Timer timer;
