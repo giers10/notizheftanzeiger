@@ -2,17 +2,20 @@ import java.util.*;
 
 //////// Config
 
-int mode = NORMAL; //NORMAL or RANDOM order
-float timerTime = 5000; //in milliseconds how long slide is shown
-float transitionTime = 3000; //how long it takes to fade the next slide in. must not be greater than "timerTime"
+int mode = RANDOM; //NORMAL or RANDOM order
+float timerTime = 250; //in milliseconds how long slide is shown
+float transitionTime = 100; //how long it takes to fade the next slide in. must not be greater than "timerTime"
 boolean displayText = true; //if the "date" should be written on screen
 boolean displayTimeline = true; //if the timeline should be drawn on screen
+
 //
 
 Timer timer;
+ArrayList<Notebook> notebooks = new ArrayList<Notebook>();
 PImage currentSlide, nextSlide;
 int currentNotebookNo, currentSlideNo;
 int startTransitionTime;
+boolean transition;
 float transitionProgress;
 final static int NORMAL = 0;
 final static int RANDOM = 1;

@@ -46,7 +46,6 @@ String getMonth(int id) {
 }
 
 
-ArrayList<Notebook> notebooks = new ArrayList<Notebook>();
 
 void createNotebooks() {
   File datafolder = new File(dataPath("") + "/Notizhefte");

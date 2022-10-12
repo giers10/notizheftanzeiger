@@ -9,12 +9,9 @@ PImage Slide(int notebookID, int pageNumber) {
   result.image(leftPage, 0, 0, result.width/2, result.height);
   result.image(rightPage, result.width/2, 0, result.width/2, result.height);
   result.endDraw();
-  PImage res = createImage(width, height, ARGB);
-  res = result.get();
-  return res;
+  return result.get();
 }
 
-boolean transition;
 
 void nextSlide() {
   transition = true;
@@ -25,10 +22,11 @@ void nextSlide() {
     if (currentSlideNo > notebooks.get(currentNotebookNo).imagepaths.length-1) {
       currentSlideNo = 0;
       currentNotebookNo++;
+      if(currentNotebookNo == notebooks.size()) currentNotebookNo = 0;
     }
   } else if (mode == RANDOM) {
     currentNotebookNo = (int)random(notebooks.size());
-    currentSlideNo = (int)random(notebooks.get(currentNotebookNo).imagepaths.length);
+    currentSlideNo = (int)random(notebooks.get(currentNotebookNo).imagepaths.length-1);
     if (currentSlideNo %2 != 0) {
       currentSlideNo -= 1;
     }
