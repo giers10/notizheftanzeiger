@@ -10,7 +10,7 @@ class Timer {
     if (millis() - starttime >= lasttime + time) {
       lasttime = millis();
       //runs once every time "time" (millis as float) passed:
-      nextSlide();
+      nextSlide(autoplayMode);
     }
   }
 }

@@ -2,20 +2,26 @@ import java.util.*;
 
 //////// Config
 
-int mode = RANDOM; //NORMAL or RANDOM order
-float timerTime = 250; //in milliseconds how long slide is shown
-float transitionTime = 100; //how long it takes to fade the next slide in. must not be greater than "timerTime"
+int autoplayMode = RANDOM; //NORMAL or RANDOM order
+int interactMode = NORMAL;
+
+float timerTime = 5000; //in milliseconds how long slide is shown
+float transitionTime = 1000; //how long it takes to fade the next slide in. must not be greater than "timerTime"
+float continueAutoplayTime = 60000; //how long until the app goes back to autoplay after a user interacted with it
+
 boolean displayText = true; //if the "date" should be written on screen
 boolean displayTimeline = true; //if the timeline should be drawn on screen
+boolean interactiveTimeline = true; //if the user can select a year via timeline
 
 //
 
 Timer timer;
+Timeline timeline;
 ArrayList<Notebook> notebooks = new ArrayList<Notebook>();
 PImage currentSlide, nextSlide;
 int currentNotebookNo, currentSlideNo;
-int startTransitionTime;
-boolean transition;
+int startTransitionTime, startInteractionTime;
+boolean transition, interactive;
 float transitionProgress;
 final static int NORMAL = 0;
 final static int RANDOM = 1;
@@ -36,13 +42,20 @@ void setup() {
     textSize(20);
   }
   timer = new Timer(timerTime);
+  timeline = new Timeline(50, height-30, width-100);
   createNotebooks();
   currentSlide = Slide(currentNotebookNo, currentSlideNo);
-  //if (mode == RANDOM) nextSlide();
 }
 
 void draw() {
-  timer.update();
+  if (!interactive) {
+    timer.update();
+  } else {
+    if (millis() > startInteractionTime + continueAutoplayTime) {
+      interactive = false;
+    }
+  }
+
   tint(255, 255);
   image(currentSlide, 0, 0, width, height);
 
@@ -62,13 +75,10 @@ void draw() {
     }
   }
 
+
   if (displayTimeline) {
-    stroke(255, 127);
-    strokeWeight(4);
-    line(50, height-30, width-50, height-30);
-    int xPos = (int)map(notebooks.get(currentNotebookNo).year, 1966, 2012, 50, width-50);
-    ellipse(xPos, height-30, 20, 20);
-    if (displayText) text(notebooks.get(currentNotebookNo).year, xPos, height-50);
+    timeline.update();
+    timeline.display();
   } else {
     if (displayText) text(notebooks.get(currentNotebookNo).dateText, 20, 40);
   }

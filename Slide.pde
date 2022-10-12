@@ -13,7 +13,7 @@ PImage Slide(int notebookID, int pageNumber) {
 }
 
 
-void nextSlide() {
+void nextSlide(int mode) {
   transition = true;
   startTransitionTime = millis();
   
@@ -31,7 +31,15 @@ void nextSlide() {
       currentSlideNo -= 1;
     }
   }
-  
+  currentYear = notebooks.get(currentNotebookNo).year;
   nextSlide = Slide(currentNotebookNo, currentSlideNo);
-  //currentSlide = Slide(currentNotebookNo, currentSlideNo);
+}
+
+void nextSlide(int bookNo, int pageNo){
+  transition = true;
+  startTransitionTime = millis();
+  currentNotebookNo = bookNo;
+  currentSlideNo = pageNo;
+  currentYear = notebooks.get(bookNo).year;
+  nextSlide = Slide(bookNo, pageNo);
 }
